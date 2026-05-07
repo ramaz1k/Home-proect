@@ -1,0 +1,727 @@
+/* Общие стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #292E3D;
+}
+
+/* Навигация */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background: #fff;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 24px;
+    color: #2947A9;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #14171F;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-links .contact-link {
+    color: #F9995D;
+}
+
+/* Секция Hero */
+.hero {
+    position: relative;
+    height: 600px;
+    background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)), 
+                url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    padding-left: 10%;
+}
+
+.hero h1 {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #292E3D;
+}
+
+/* Синий блок с проектами */
+.feature-box {
+    position: absolute;
+    bottom: 0;
+    right: 10%;
+    width: 350px;
+}
+
+.feature-header {
+    background-color: #3559C7;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.feature-header p {
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.feature-header h3 {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.feature-nav {
+    display: flex;
+    background-color: #292E3D;
+}
+
+.nav-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background-color: #3d4457;
+}
+
+/* Секция Репутация */
+.reputation {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 50px;
+    font-weight: 700;
+}
+
+.reputation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.reputation-card {
+    border: 1px solid #EBEBEE;
+    padding: 40px 30px;
+    text-align: left;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.reputation-card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.icon {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.orange {
+    color: #F9995D;
+}
+
+.reputation-card h4 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #3D4457;
+}
+
+.reputation-card p {
+    color: #858EAD;
+    line-height: 1.6;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 40px; }
+    .navbar { flex-direction: column; gap: 20px; }
+    .feature-box { position: relative; right: 0; width: 100%; margin-top: 20px; }
+    .hero { height: auto; padding-top: 50px; flex-direction: column; }
+}
+/* Обновленная секция About */
+.about-section {
+    padding: 100px 10%;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    /* Добавляем clear, чтобы секция точно шла после предыдущей */
+    clear: both; 
+    position: relative;
+    margin-top: 50px; /* Дополнительный отступ сверху от репутации */
+}
+
+.about-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 1100px;
+    width: 100%;
+    /* Минимальная высота, чтобы контейнер не схлопывался, пока нет картинки */
+    min-height: 500px; 
+}
+
+.about-image {
+    width: 70%;
+    /* Добавим фон временно, чтобы ты видел блок, пока не вставил фото */
+    background-color: #f4f4f4; 
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.about-content {
+    position: absolute;
+    right: 0;
+    /* Поднимем его чуть выше по Z-оси, чтобы он был поверх всего */
+    z-index: 2; 
+    width: 450px;
+    background-color: #2947A9;
+    color: white;
+    padding: 50px;
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.1);
+}
+/* Главный контейнер для всех карточек */
+.services-grid {
+    display: grid !important; /* Принудительно включаем сетку */
+    grid-template-columns: repeat(3, 1fr); /* Ровно 3 колонки */
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 0; /* Чтобы карточки стояли вплотную */
+}
+
+/* Сама карточка */
+.service-card {
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Цвета (убедись, что в HTML у тебя написано class="service-card white" и так далее) */
+.service-card.white {
+    background-color: #ffffff !important;
+    color: #2947A9 !important;
+}
+
+.service-card.blue {
+    background-color: #2947A9 !important;
+    color: #ffffff !important;
+}
+
+/* Иконка внутри */
+.icon-placeholder {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-placeholder img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Линия под иконкой */
+.service-card hr {
+    width: 50px;
+    border: 1px solid currentColor;
+    margin-bottom: 15px;
+}
+/* Контейнер для карточек */
+.stats-cards {
+    flex: 1;
+    display: block; /* Уходим от гридов для более точного контроля */
+    position: relative;
+    height: 550px; /* Задаем высоту, чтобы текст справа не прыгал */
+}
+
+.stat-card {
+    background: #fff;
+    width: 280px;
+    padding: 40px 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+    border-radius: 4px;
+    position: absolute; /* Каждая карточка позиционируется отдельно */
+}
+
+/* 1. Projects Completed (верхняя левая) */
+.card-1 {
+    top: 50px;
+    left: 0;
+    z-index: 2;
+}
+
+/* 2. Happy Clients (верхняя правая) */
+.card-2 {
+    top: 0;
+    left: 250px; /* Сдвиг вправо */
+    z-index: 1;
+}
+
+/* 3. Awards Win (нижняя правая - центральная) */
+.card-3 {
+    top: 220px;
+    left: 180px;
+    z-index: 3; /* Она выше всех на стыке */
+}
+
+/* 4. Years in Business (самая нижняя) */
+.card-4 {
+    top: 350px;
+    left: 30px;
+    z-index: 1;
+}
+
+/* Номера и текст */
+.stat-number {
+    font-size: 52px;
+    font-weight: 800;
+    color: #292E3D;
+}
+
+.stat-text {
+    font-size: 16px;
+    color: #858EAD;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.orange-line {
+    width: 4px;
+    height: 18px;
+    background-color: #F9995D;
+}
+
+/* Иконки (те самые картинки) */
+.stat-icon {
+    position: absolute;
+    width: 60px;
+    z-index: 10;
+}
+
+/* Позиционируем иконки относительно карточек */
+.card-1 .stat-icon { top: -25px; left: -25px; }
+.card-2 .stat-icon { top: -30px; right: -25px; }
+.card-3 .stat-icon { top: 10px; right: -35px; }
+.card-4 .stat-icon { bottom: -30px; left: 180px; }
+
+
+
+.consultation-section {
+    position: relative;
+    padding: 80px 0;
+    /* Оставляю место для твоей картинки */
+background-image: url(/images/unsplash_MP0bgaS_d1c.png);
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+
+.consultation-container {
+    width: 1100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.consultation-text h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.consultation-text p {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.consultation-text p span {
+    text-decoration: underline;
+}
+
+/* Кнопка в рамке */
+.btn-outline {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 2px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-outline:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Адаптив для мобилок */
+@media (max-width: 992px) {
+    .consultation-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        width: 90%;
+    }
+    .consultation-text h2 {
+        font-size: 28px;
+    }
+}
+
+
+.projects-section {
+    padding: 80px 0;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+}
+
+.projects-container {
+    width: 1100px;
+    display: flex;
+    gap: 50px;
+}
+
+/* Сайдбар слева */
+.projects-sidebar {
+    width: 250px;
+}
+
+.projects-sidebar h2 {
+    font-size: 32px;
+    color: #292E3D;
+    margin-bottom: 30px;
+}
+
+.project-categories {
+    list-style: none;
+    padding: 0;
+}
+
+.project-categories li {
+    font-size: 18px;
+    color: #C2C7D6;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-left: 2px solid transparent;
+    padding-left: 15px;
+}
+
+.project-categories li.active {
+    color: #2947A9;
+    border-left: 2px solid #2947A9;
+    font-weight: bold;
+}
+
+/* Сетка проектов */
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.project-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.project-image {
+    width: 100%;
+    height: 250px;
+    background-color: #f0f0f0; /* Заглушка, пока нет фото */
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Синий блок с текстом под фото */
+.project-info, .project-info-dark {
+    padding: 20px;
+    color: white;
+}
+
+.project-info { background-color: #2947A9; }
+.project-info-dark { background-color: #2947A9; } /* Можно сделать темнее, если нужно */
+
+.project-item h3 { font-size: 18px; margin-bottom: 5px; }
+.project-item p { font-size: 14px; opacity: 0.8; }
+
+/* Навигация (кнопки Back/Next) */
+.projects-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 40px;
+    background-color: #292E3D;
+    padding: 10px;
+    color: white;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dots { display: flex; gap: 10px; }
+.dot { width: 8px; height: 8px; background: #525B7A; border-radius: 50%; }
+.dot.active { background: #2947A9; }
+.project-item.reverse {
+    display: flex;
+    flex-direction: column-reverse; /* Это перевернёт блоки: текст пойдёт наверх */
+}
+
+/* На всякий случай убедись, что у обычной карточки тоже есть flex */
+.project-item {
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.contact-section {
+    padding: 80px 0;
+    background-color: #F6F7F8; /* Светлый фон всей секции */
+    display: flex;
+    justify-content: center;
+}
+
+.contact-container {
+    width: 600px; /* Узкий контейнер, чтобы форма была по центру */
+    text-align: center;
+}
+
+.contact-container h2 {
+    font-size: 32px;
+    color: #292E3D;
+    margin-bottom: 20px;
+}
+
+.contact-container p {
+    color: #858EAD;
+    margin-bottom: 40px;
+}
+
+/* Стили формы */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Поля ввода */
+.contact-form input, 
+.contact-form select, 
+.contact-form textarea {
+    padding: 15px;
+    border: 1px solid #E0E2E9;
+    border-radius: 4px;
+    font-size: 16px;
+    outline: none;
+    background: white;
+}
+
+.contact-form input::placeholder, 
+.contact-form textarea::placeholder {
+    color: #C2C7D6;
+}
+
+.contact-form textarea {
+    resize: none; /* Запрещаем менять размер текстового поля */
+}
+
+.required-notice {
+    text-align: left;
+    font-size: 14px;
+    color: #C2C7D6;
+    margin-top: -10px !important;
+}
+
+/* Кнопка */
+.submit-btn {
+    background-color: #2947A9;
+    color: white;
+    padding: 18px;
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 250px;
+    align-self: center; /* Центрируем саму кнопку */
+}
+
+.submit-btn:hover {
+    background-color: #1e3582;
+}
+.main-footer {
+    background-color: #fff;
+    padding-top: 60px;
+    width: 100%;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 50px;
+}
+
+/* Контакты */
+.footer-contacts p {
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #292E3D;
+}
+
+.footer-contacts p span {
+    color: #2947A9;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.footer-logo {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2947A9;
+    font-style: italic;
+}
+
+/* Правая сторона */
+.footer-right {
+    width: 400px;
+}
+
+.footer-right h3 {
+    font-size: 16px;
+    color: #2947A9;
+    margin-bottom: 15px;
+}
+
+.subscribe-box {
+    display: flex;
+    gap: 0;
+    margin-bottom: 30px;
+}
+
+.subscribe-box input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #E0E2E9;
+    border-radius: 4px 0 0 4px;
+}
+
+.subscribe-box button {
+    background-color: #F9995D; /* Оранжевая кнопка из макета */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+/* Соцсети */
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons a {
+    font-size: 24px;
+    color: #292E3D;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: #2947A9;
+}
+
+/* Синяя полоска */
+.footer-bottom {
+    background-color: #2947A9;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.footer-bottom p {
+    font-size: 14px;
+    margin: 0;
+}
